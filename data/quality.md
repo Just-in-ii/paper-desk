@@ -1,6 +1,6 @@
 # Data quality
 
-Generated 08 Dec 2026 17:40 UTC by `python -m data.validate`. Do not edit by hand.
+Generated 08 Dec 2026 18:00 UTC by `python -m data.validate`. Do not edit by hand.
 
 ## Summary
 
@@ -26,8 +26,6 @@ Generated 08 Dec 2026 17:40 UTC by `python -m data.validate`. Do not edit by han
 | IGLT.L | etf | GBP | 2008-01-02 | 2026-12-08 | 0 | 0 | 0 |
 | VAGS.L | etf | GBP | 2019-06-18 | 2026-12-08 | 0 | 0 | 0 |
 | VBMFX | fund | USD | 1986-12-11 | 2026-12-07 | 0 | 12 | 0 |
-| SGLN.L | etf | GBp | 2011-11-01 | 2026-12-08 | 0 | 0 | 0 |
-| GLD | etf | USD | 2004-11-18 | 2026-12-08 | 0 | 0 | 0 |
 | CSH2.L | etf | GBp | 2015-05-29 | 2026-12-08 | 0 | 0 | 0 |
 | BTC-USD | crypto | USD | 2014-09-17 | 2026-12-08 | 0 | 0 | 0 |
 | ETH-USD | crypto | USD | 2017-11-09 | 2026-12-08 | 0 | 0 | 0 |
@@ -42,7 +40,6 @@ Generated 08 Dec 2026 17:40 UTC by `python -m data.validate`. Do not edit by han
 | uk_equity | Jul 2011 to Nov 2023 | 149 | 0.979 | -0.52% | 2.58% |
 | uk_gilts | Mar 2019 to Nov 2023 | 57 | 0.998 | +0.72% | 1.44% |
 | global_bonds_gbp_hedged | Jul 2019 to Nov 2023 | 53 | 0.950 | +0.43% | 1.96% |
-| gold | Dec 2011 to Nov 2023 | 144 | 0.988 | -0.22% | 2.43% |
 | cash | Jun 2015 to Nov 2023 | 102 | 0.996 | -0.19% | 0.04% |
 
 Return gap = proxy minus tradeable line, a year. Correlation near 1 and a small tracking error mean the proxy is a fair stand-in.

@@ -1,7 +1,10 @@
-# Secrets: never commit
+# Secrets: never commit (this repo is public)
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+private/
 
 # Python
 __pycache__/

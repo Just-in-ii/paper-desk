@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:45:45+00:00",
+  "generated_at": "2026-12-08T18:00:10+00:00",
   "research_end": "2023-11-30",
   "proxy_vs_tradeable": {
     "global_equity": {
@@ -49,14 +49,6 @@
       "correlation": 0.9502085001726095,
       "annual_return_gap_pct": 0.42596372621160894,
       "tracking_error_pct": 1.9561891542955103
-    },
-    "gold": {
-      "start": "Dec 2011",
-      "end": "Nov 2023",
-      "months": 144,
-      "correlation": 0.9882125433116175,
-      "annual_return_gap_pct": -0.21944598335419396,
-      "tracking_error_pct": 2.428658728535472
     },
     "cash": {
       "start": "Jun 2015",

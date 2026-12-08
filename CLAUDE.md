@@ -15,7 +15,7 @@
 7. **Costs are always on.** Never report a backtest without costs.
 8. **UK constraints.** Tradeable means UCITS ETFs on the London Stock Exchange, long-only, no leverage (ISA-compatible). No crypto derivatives. Crypto and FX are research-only.
 9. **One scheduler, one kill switch.** Every scheduled job lives in `.github/workflows/` and is listed in README.md. Every job first checks the repo variable `DESK_ENABLED` and exits unless it is `true`.
-10. **No secrets in git.** Private repo. Keys go only in `.env` locally (gitignored) and in GitHub Actions secrets. Never print a key in logs.
+10. **No secrets in git.** The repo is public (Justin's decision, 8 Dec 2026, replacing "private repo"), so treat every file, commit message, issue and Actions log as readable by anyone. Keys go only in `.env` locally (gitignored) and in GitHub Actions secrets. Never print a key in logs.
 11. **Tests before commits.** Run `pytest` before every commit. Never commit failing tests.
 12. **The fast lane is paper only.** `limits.yaml` holds `fast_lane.stage: paper` and the code refuses any other value. Every fast-lane alert is labelled PAPER. Fast-lane ideas use the same lab and the same trials count as the slow lane, and must beat the slow lane, not just the baselines (section 17).
 
@@ -35,6 +35,19 @@
 - `.claude/settings.json` denies Claude's file tools on `config/limits.yaml`, `config/gates.yaml`, `lab/holdout_log.csv` and itself. Deny rules can't see inside a Python script, so never write those files by any route. `lab/holdout.py` (Phase 4) is the only code that appends to the holdout log.
 - The desk refuses to run unless the files' hashes match the `LIMITS_HASH` and `GATES_HASH` repo variables that Justin sets. If an edit slips through, the desk stops and tells him.
 - `data.panel.research_panel()` stops the day before `holdout_start`. Asking `data.panel.build_panel()` for later dates raises `SealedDataError` unless the caller is `lab.holdout` or the desk.
+
+**Public repo: what never goes in a file, commit message, issue or Actions log**
+
+- API keys or tokens of any kind.
+- Justin's real money: pot size, loss limit, real fills or holdings, broker or account details. Paper (pretend-money) numbers are fine.
+- Personal details (email address, home address, employer).
+- `tests/test_privacy.py` scans tracked files for keys and email addresses before every commit; GitHub secret scanning and push protection are also on.
+- Before Track (Phase 9), design how real-money data stays private. The brief's plan (pot in `limits.yaml`, fills as issue replies or in `desk/state/fills.csv`) would publish it. Recommended: real values in Actions secrets (e.g. `POT_GBP`, `MAX_LOSS_GBP`) with `limits.yaml` keeping `null`, and the real ledger encrypted with a key held in Actions secrets. Public tickets show target weights, not units or pounds. Justin decides.
+
+**Decisions by Justin (don't reopen unless he does)**
+
+- 8 Dec 2026: the repo stays public, locked down as far as GitHub allows.
+- 8 Dec 2026: gold dropped. SGLN is an ETC, not a UCITS ETF (rule 8). Every tradeable line must be a UCITS ETF (`tests/test_guardrails.py`).
 
 **Data conventions**
 

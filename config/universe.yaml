@@ -1,5 +1,6 @@
 # Wind Tunnel universe. The asset classes are the decision; tickers are only the vehicles.
 # Never add an instrument because it did well recently.
+# Removed 8 Dec 2026 on Justin's instruction: gold (SGLN is an ETC, not a UCITS ETF; rule 8).
 #
 # tradeable: the LSE line the desk would buy. Checked 8 Dec 2026: listing, trading currency
 #   and share class on Yahoo Finance; ongoing charge (OCF) on provider factsheets. Recheck
@@ -138,27 +139,6 @@ asset_classes:
       fx: gbp_hedged
       segments:
         - {from: 1990-01-01, components: {VBMFX: 1.0}}
-
-  gold:
-    name: Gold
-    role: diversifier
-    tradeable:
-      ticker: SGLN
-      yahoo: SGLN.L
-      stooq: sgln.uk
-      fund: iShares Physical Gold ETC
-      quote_currency: GBp     # pence
-      share_class: n/a
-      wrapper: ETC            # NOT a UCITS ETF; ISA-eligible at most brokers. Justin to confirm with his.
-      ocf_pct: 0.12
-      cost_tier: large_etf
-      first_yahoo_date: 2011-04-08
-      use_from: 2011-11-01     # Apr-Oct 2011 Yahoo mixes the USD and GBP quotes (+-60% flips)
-    proxy:
-      label: "PROXY gold: SPDR Gold Shares (GLD); USD to GBP"
-      fx: unhedged
-      segments:
-        - {from: 2004-12-01, components: {GLD: 1.0}}
 
   cash:
     name: Cash-like

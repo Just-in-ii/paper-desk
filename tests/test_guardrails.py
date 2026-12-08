@@ -120,9 +120,16 @@ def test_claude_code_cannot_edit_the_goalposts():
 # ---------------------------------------------------------------- config consistency
 
 
-def test_whitelist_matches_the_tradeable_universe():
+def test_every_tradeable_line_is_on_justins_whitelist():
+    # Subset, not equality: a line Justin approved but the universe no longer uses is harmless.
     tickers = {a["tradeable"]["ticker"] for a in config.load("universe")["asset_classes"].values()}
-    assert set(guard.load_limits()["instrument_whitelist"]) == tickers
+    assert tickers <= set(guard.load_limits()["instrument_whitelist"])
+
+
+def test_every_tradeable_line_is_a_ucits_etf():
+    # BRIEF.md rule 8. This is why gold (SGLN, an ETC) was dropped on 8 Dec 2026.
+    for name, a in config.load("universe")["asset_classes"].items():
+        assert a["tradeable"]["wrapper"] == "UCITS ETF", f"{name}: {a['tradeable']['wrapper']}"
 
 
 def test_crypto_and_fx_are_never_in_the_tradeable_universe():

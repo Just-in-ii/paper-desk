@@ -37,6 +37,14 @@ Secrets (Phase 4 onward): `XAI_API_KEY` for the Grok challenger. Never commit ke
 | `lab/holdout_log.csv` | Only `lab/holdout.py` (Phase 4) | Claude Code deny rule |
 | `config/universe.yaml`, `costs.yaml`, `settings.yaml` | Claude, with Justin's review | Git history |
 
+## This repo is public
+
+Justin's choice (8 Dec 2026). Anyone can read the code, the results, the issues and the Actions
+logs, so nothing private goes in any of them: no keys, no real pot size or trades, no personal
+details. Paper (pretend-money) results are fine. `tests/test_privacy.py` checks every tracked
+file for keys and email addresses, and GitHub secret scanning with push protection is on.
+Before the Track stage, real-money data gets a private home (see CLAUDE.md).
+
 ## Running it on a Mac
 
 ```bash
