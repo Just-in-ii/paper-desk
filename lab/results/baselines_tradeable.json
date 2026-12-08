@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-12-08T17:45:52+00:00",
+  "git": {
+    "commit": "c68d6d6930ec60f2be94aba96374628cf67a88d5",
+    "dirty": false
+  },
+  "data": {
+    "line": "tradeable",
+    "hash": "d7aa48aaf7f8c74befaf66d1157ff2e5fc683f4ae8954530ddd82a8f11176e23",
+    "start": "2019-07-25",
+    "end": "2023-11-30",
+    "labels": {
+      "global_equity": "VWRP (Vanguard FTSE All-World UCITS ETF (USD) Accumulating)",
+      "global_bonds_gbp_hedged": "VAGS (Vanguard Global Aggregate Bond UCITS ETF GBP Hedged Accumulating)"
+    }
+  },
+  "costs": {
+    "config": {
+      "per_side_pct": {
+        "large_etf": 0.1,
+        "small_etf": 0.25,
+        "crypto": 0.4,
+        "fx": 0.05
+      },
+      "fx_conversion_pct": 0.15,
+      "stamp_duty_pct": 0.0,
+      "fast": {
+        "multiplier": 1.5
+      }
+    },
+    "per_side_by_asset_pct": {
+      "global_equity": 0.1,
+      "global_bonds_gbp_hedged": 0.25
+    },
+    "cash_drag_pct_a_year": 0.1
+  },
+  "kind": "baselines",
+  "description": {
+    "B1": "Global equities, buy and hold",
+    "B2": "60/40 equities/bonds, yearly",
+    "B3": "Cash at Bank Rate"
+  },
+  "holdout_start": "2023-12-01",
+  "results": {
+    "B1": {
+      "start": "2019-07-25",
+      "end": "2023-11-30",
+      "years": 4.35,
+      "total_return_pct": 37.70383814162754,
+      "cagr_pct": 7.63124231525425,
+      "volatility_pct": 16.45496876298351,
+      "sharpe": 0.4408806292960908,
+      "max_drawdown_pct": -25.10408430884742,
+      "max_drawdown_date": "2020-03-23",
+      "longest_underwater_days": 618,
+      "worst_month_pct": -8.821343298997597,
+      "worst_month": "Mar 2020",
+      "turnover_pct_a_year": 11.481595811362972,
+      "trades": 1,
+      "cost_drag_pct_a_year": 0.02296319162272594,
+      "invested_pct_avg": 99.90909090909092,
+      "calendar_year_returns_pct": {
+        "2019": 0.8697703128667467,
+        "2020": 12.266826747097316,
+        "2021": 20.000000000000018,
+        "2022": -8.410253280248403,
+        "2023": 10.638291813081846
+      }
+    },
+    "B2": {
+      "start": "2019-07-25",
+      "end": "2023-11-30",
+      "years": 4.35,
+      "total_return_pct": 17.848844451592115,
+      "cagr_pct": 3.847238054070523,
+      "volatility_pct": 9.889277590793927,
+      "sharpe": 0.28371313269237874,
+      "max_drawdown_pct": -16.350252141467013,
+      "max_drawdown_date": "2020-03-23",
+      "longest_underwater_days": 721,
+      "worst_month_pct": -6.0000481032885356,
+      "worst_month": "Mar 2020",
+      "turnover_pct_a_year": 13.26826690345996,
+      "trades": 10,
+      "cost_drag_pct_a_year": 0.0429918142666903,
+      "invested_pct_avg": 99.90909090909092,
+      "calendar_year_returns_pct": {
+        "2019": 0.8302608203078155,
+        "2020": 9.554570206047043,
+        "2021": 11.111211176990388,
+        "2022": -10.519726982526013,
+        "2023": 7.3047028573063555
+      }
+    },
+    "B3": {
+      "start": "2019-07-25",
+      "end": "2023-11-30",
+      "years": 4.35,
+      "total_return_pct": 6.090840260987518,
+      "cagr_pct": 1.3683457808088884,
+      "volatility_pct": 0.14216938216371325,
+      "sharpe": null,
+      "max_drawdown_pct": 0.0,
+      "max_drawdown_date": "2019-07-25",
+      "longest_underwater_days": 0,
+      "worst_month_pct": 0.0,
+      "worst_month": "Apr 2020",
+      "turnover_pct_a_year": 0.0,
+      "trades": 0,
+      "cost_drag_pct_a_year": 0.0,
+      "invested_pct_avg": 0.0,
+      "calendar_year_returns_pct": {
+        "2019": 0.28354702166200063,
+        "2020": 0.1298080845586247,
+        "2021": 0.006164538940023334,
+        "2022": 1.3565773229853084,
+        "2023": 4.2332095643151435
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-08T17:45:45+00:00",
+  "research_end": "2023-11-30",
+  "proxy_vs_tradeable": {
+    "global_equity": {
+      "start": "Aug 2019",
+      "end": "Nov 2023",
+      "months": 52,
+      "correlation": 0.9652077361253858,
+      "annual_return_gap_pct": 0.3447437204995518,
+      "tracking_error_pct": 3.4491223043343373
+    },
+    "us_equity": {
+      "start": "Aug 2019",
+      "end": "Nov 2023",
+      "months": 52,
+      "correlation": 0.9588019230945681,
+      "annual_return_gap_pct": 0.639701028793116,
+      "tracking_error_pct": 4.117878374293679
+    },
+    "em_equity": {
+      "start": "Jul 2014",
+      "end": "Nov 2023",
+      "months": 113,
+      "correlation": 0.9720061582450806,
+      "annual_return_gap_pct": -0.0957283512625029,
+      "tracking_error_pct": 3.4016111640037003
+    },
+    "uk_equity": {
+      "start": "Jul 2011",
+      "end": "Nov 2023",
+      "months": 149,
+      "correlation": 0.9785285448754516,
+      "annual_return_gap_pct": -0.5244918437969481,
+      "tracking_error_pct": 2.5781744346468516
+    },
+    "uk_gilts": {
+      "start": "Mar 2019",
+      "end": "Nov 2023",
+      "months": 57,
+      "correlation": 0.9975259045133642,
+      "annual_return_gap_pct": 0.7197446247610317,
+      "tracking_error_pct": 1.4358288124567162
+    },
+    "global_bonds_gbp_hedged": {
+      "start": "Jul 2019",
+      "end": "Nov 2023",
+      "months": 53,
+      "correlation": 0.9502085001726095,
+      "annual_return_gap_pct": 0.42596372621160894,
+      "tracking_error_pct": 1.9561891542955103
+    },
+    "gold": {
+      "start": "Dec 2011",
+      "end": "Nov 2023",
+      "months": 144,
+      "correlation": 0.9882125433116175,
+      "annual_return_gap_pct": -0.21944598335419396,
+      "tracking_error_pct": 2.428658728535472
+    },
+    "cash": {
+      "start": "Jun 2015",
+      "end": "Nov 2023",
+      "months": 102,
+      "correlation": 0.9957920994896091,
+      "annual_return_gap_pct": -0.19418467811440632,
+      "tracking_error_pct": 0.038022809270609345
+    }
+  },
+  "proxy_segments": {
+    "global_equity: VTSMX+VGTSX vs ACWI": {
+      "start": "Apr 2008",
+      "end": "Nov 2023",
+      "months": 188,
+      "correlation": 0.9933386964340009,
+      "annual_return_gap_pct": 0.02827422762792242,
+      "tracking_error_pct": 1.6439086325817476
+    },
+    "uk_gilts: gilt_10y_zero vs IGLT.L": {
+      "start": "Feb 2008",
+      "end": "Nov 2023",
+      "months": 190,
+      "correlation": 0.9453367068772314,
+      "annual_return_gap_pct": 1.3417552273613742,
+      "tracking_error_pct": 2.9682265563165258
+    }
+  }
+}
