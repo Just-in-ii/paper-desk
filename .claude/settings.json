@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./config/limits.yaml)",
+      "Edit(./config/gates.yaml)",
+      "Edit(./lab/holdout_log.csv)",
+      "Edit(./.claude/settings.json)"
+    ]
+  }
+}

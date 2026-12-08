@@ -1,0 +1,23 @@
+# Operational settings. Not goalposts: those live in gates.yaml and limits.yaml.
+
+cash:
+  drag_pct_per_year: 0.10   # days in cash earn Bank Rate less this
+
+data:
+  primary_source: yahoo     # via yfinance (free, unofficial: expect occasional breakage)
+  fallback_source: stooq
+  cache_max_age_hours: 20
+  etf_max_daily_move_pct: 40   # a bigger day-on-day move on an ETF is a data error, not a return
+  stale_run_days: 5            # unchanged price for this many trading days gets flagged
+  gap_weekdays: 4              # this many missing weekdays in a row gets flagged (Christmas can miss 3)
+
+research:
+  seed: 20261128            # fixed seed for every random step
+
+xai:                        # Grok challenger (Phase 4)
+  base_url: https://api.x.ai/v1
+  model: null               # set in Phase 4 after checking docs.x.ai for the current model
+  monthly_budget_usd: 10
+
+desk:                       # Phase 6
+  run_time_utc: "18:30"     # weekdays, after the 16:30 LSE close in GMT and BST

@@ -1,0 +1,212 @@
+# Wind Tunnel universe. The asset classes are the decision; tickers are only the vehicles.
+# Never add an instrument because it did well recently.
+#
+# tradeable: the LSE line the desk would buy. Checked 8 Dec 2026: listing, trading currency
+#   and share class on Yahoo Finance; ongoing charge (OCF) on provider factsheets. Recheck
+#   before Track. 'first_yahoo_date' is the first price Yahoo holds, not the launch date.
+#   'use_from' skips launch-period data that data/quality.md showed to be broken.
+# proxy: a long-history RESEARCH series tracking the same thing. Never tradeable. Built in
+#   GBP from segments; each segment takes over from its 'from' date.
+#     components: Yahoo symbols and weights (a blend is rebalanced daily)
+#     synthetic: gilt_10y_zero = BoE 10-year zero-coupon gilt yield (IUDMNZC), rolled daily
+#                cash          = Bank Rate less the cash drag in settings.yaml
+#   fx: unhedged   = USD returns converted to GBP at BoE spot (XUDLUSS)
+#       gbp_hedged = USD returns plus (Bank Rate minus US 13-week T-bill) carry: no FX exposure
+#       none       = already GBP
+
+asset_classes:
+  global_equity:
+    name: Global equities
+    role: risk
+    tradeable:
+      ticker: VWRP
+      yahoo: VWRP.L
+      stooq: vwrp.uk
+      fund: Vanguard FTSE All-World UCITS ETF (USD) Accumulating
+      quote_currency: GBP
+      share_class: Acc
+      wrapper: UCITS ETF
+      ocf_pct: 0.14          # cut from 0.19 on 28 Jul 2026
+      cost_tier: large_etf
+      first_yahoo_date: 2019-07-25
+    proxy:
+      label: "PROXY global equities: 50/50 Vanguard US Total Market (VTSMX) + Total International (VGTSX) index funds to Mar 2008, then iShares MSCI ACWI ETF; USD to GBP"
+      fx: unhedged
+      segments:
+        - {from: 1996-05-01, components: {VTSMX: 0.5, VGTSX: 0.5}}
+        - {from: 2008-04-01, components: {ACWI: 1.0}}
+
+  us_equity:
+    name: US equities
+    role: risk
+    tradeable:
+      ticker: VUAG
+      yahoo: VUAG.L
+      stooq: vuag.uk
+      fund: Vanguard S&P 500 UCITS ETF (USD) Accumulating
+      quote_currency: GBP
+      share_class: Acc
+      wrapper: UCITS ETF
+      ocf_pct: 0.07
+      cost_tier: large_etf
+      first_yahoo_date: 2019-05-14
+      use_from: 2019-07-05     # launch weeks: price stale for up to 19 days (thin trading)
+    proxy:
+      label: "PROXY US equities: Vanguard 500 Index fund (VFINX); USD to GBP"
+      fx: unhedged
+      segments:
+        - {from: 1990-01-01, components: {VFINX: 1.0}}
+
+  em_equity:
+    name: Emerging markets
+    role: risk
+    tradeable:
+      ticker: EMIM
+      yahoo: EMIM.L
+      stooq: emim.uk
+      fund: iShares Core MSCI EM IMI UCITS ETF (USD) Acc
+      quote_currency: GBp     # pence
+      share_class: Acc
+      wrapper: UCITS ETF
+      ocf_pct: 0.18
+      cost_tier: large_etf
+      first_yahoo_date: 2014-06-09
+    proxy:
+      label: "PROXY emerging markets: Vanguard Emerging Markets Stock Index fund (VEIEX); USD to GBP"
+      fx: unhedged
+      segments:
+        - {from: 1994-06-01, components: {VEIEX: 1.0}}
+
+  uk_equity:
+    name: UK equities
+    role: risk
+    tradeable:
+      ticker: CUKX
+      yahoo: CUKX.L
+      stooq: cukx.uk
+      fund: iShares Core FTSE 100 UCITS ETF GBP (Acc)
+      quote_currency: GBp     # pence
+      share_class: Acc
+      wrapper: UCITS ETF
+      ocf_pct: 0.07
+      cost_tier: large_etf
+      first_yahoo_date: 2010-09-16
+      use_from: 2011-06-01     # launch months: repeated stale prices (thin trading)
+    proxy:
+      label: "PROXY UK equities: iShares MSCI United Kingdom ETF (EWU); USD to GBP"
+      fx: unhedged
+      segments:
+        - {from: 1996-04-01, components: {EWU: 1.0}}
+
+  uk_gilts:
+    name: UK gilts
+    role: defensive
+    tradeable:
+      ticker: VGVA
+      yahoo: VGVA.L
+      stooq: vgva.uk
+      fund: Vanguard U.K. Gilt UCITS ETF GBP Accumulating
+      quote_currency: GBP
+      share_class: Acc
+      wrapper: UCITS ETF
+      ocf_pct: 0.05
+      cost_tier: small_etf
+      first_yahoo_date: 2019-02-19
+    proxy:
+      label: "PROXY UK gilts: synthetic 10-year zero-coupon gilt from BoE yields to Dec 2007, then iShares Core UK Gilts (IGLT, dividend-adjusted)"
+      fx: none
+      segments:
+        - {from: 1990-01-01, synthetic: gilt_10y_zero}
+        - {from: 2008-01-02, components: {IGLT.L: 1.0}}
+
+  global_bonds_gbp_hedged:
+    name: Global bonds, GBP-hedged
+    role: defensive
+    tradeable:
+      ticker: VAGS
+      yahoo: VAGS.L
+      stooq: vags.uk
+      fund: Vanguard Global Aggregate Bond UCITS ETF GBP Hedged Accumulating
+      quote_currency: GBP
+      share_class: Acc
+      wrapper: UCITS ETF
+      ocf_pct: 0.08
+      cost_tier: small_etf
+      first_yahoo_date: 2019-06-18
+    proxy:
+      label: "PROXY global bonds GBP-hedged: Vanguard Total Bond Market Index fund (VBMFX, US aggregate), hedged to GBP synthetically"
+      fx: gbp_hedged
+      segments:
+        - {from: 1990-01-01, components: {VBMFX: 1.0}}
+
+  gold:
+    name: Gold
+    role: diversifier
+    tradeable:
+      ticker: SGLN
+      yahoo: SGLN.L
+      stooq: sgln.uk
+      fund: iShares Physical Gold ETC
+      quote_currency: GBp     # pence
+      share_class: n/a
+      wrapper: ETC            # NOT a UCITS ETF; ISA-eligible at most brokers. Justin to confirm with his.
+      ocf_pct: 0.12
+      cost_tier: large_etf
+      first_yahoo_date: 2011-04-08
+      use_from: 2011-11-01     # Apr-Oct 2011 Yahoo mixes the USD and GBP quotes (+-60% flips)
+    proxy:
+      label: "PROXY gold: SPDR Gold Shares (GLD); USD to GBP"
+      fx: unhedged
+      segments:
+        - {from: 2004-12-01, components: {GLD: 1.0}}
+
+  cash:
+    name: Cash-like
+    role: cash                # where 'cash' positions sit on the desk; strategies don't rank it
+    tradeable:
+      ticker: CSH2
+      yahoo: CSH2.L
+      stooq: csh2.uk
+      fund: Amundi Smart Overnight Return GBP Hedged UCITS ETF Acc
+      quote_currency: GBp     # pence
+      share_class: Acc
+      wrapper: UCITS ETF
+      ocf_pct: 0.10
+      cost_tier: small_etf
+      first_yahoo_date: 2015-05-29
+    proxy:
+      label: "PROXY cash: Bank Rate less the cash drag"
+      fx: none
+      segments:
+        - {from: 1990-01-01, synthetic: cash}
+
+# Research only (BRIEF.md rule 8): never tradeable, never on the desk.
+research_only:
+  btc:
+    name: Bitcoin (spot)
+    yahoo: BTC-USD
+    fx: unhedged
+    cost_tier: crypto
+  eth:
+    name: Ether (spot)
+    yahoo: ETH-USD
+    fx: unhedged
+    cost_tier: crypto
+  gbpusd:
+    name: GBP/USD
+    boe: XUDLUSS              # USD per GBP
+    cost_tier: fx
+  eurusd:
+    name: EUR/USD
+    boe_ratio: [XUDLUSS, XUDLERS]   # (USD per GBP) / (EUR per GBP)
+    cost_tier: fx
+  usdjpy:
+    name: USD/JPY
+    boe_ratio: [XUDLJYS, XUDLUSS]   # (JPY per GBP) / (USD per GBP)
+    cost_tier: fx
+
+# Rates used to build proxies and cash
+rates:
+  bank_rate: {boe: IUDBEDR}         # BoE Bank Rate, percent
+  usd_tbill_3m: {yahoo: "^IRX"}     # US 13-week T-bill, percent (for GBP hedging)
+  gilt_10y_zero: {boe: IUDMNZC}     # BoE 10-year nominal zero-coupon gilt yield, percent

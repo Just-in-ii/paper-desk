@@ -1,0 +1,28 @@
+# JUSTIN ONLY. Claude may read this file but must never edit it.
+# Its SHA-256 must match the LIMITS_HASH repo variable or the desk refuses to run.
+# Defaults from BRIEF.md section 11.2.
+
+stage: simulator             # simulator | track
+pot_gbp: null                # Justin sets before Track
+max_position_pct: 40
+max_monthly_turnover_pct: 100
+
+# Filled from config/universe.yaml in Phase 1. Justin approves by setting LIMITS_HASH.
+instrument_whitelist:
+  - VWRP   # global equities
+  - VUAG   # US equities
+  - EMIM   # emerging markets
+  - CUKX   # UK equities (FTSE 100)
+  - VGVA   # UK gilts
+  - VAGS   # global bonds, GBP-hedged
+  - SGLN   # gold (an ETC, not a UCITS ETF: see universe.yaml)
+  - CSH2   # cash-like (GBP overnight rate)
+
+stop_rules:
+  drawdown_review_multiple: 1.5   # pause + flag if drawdown exceeds 1.5x worst walk-forward drawdown
+  max_loss_gbp: null              # Justin sets before Track
+
+fast_lane:
+  enabled: true
+  stage: paper                    # the only value the code accepts in this version
+  paper_pot_gbp: 5000             # pretend money

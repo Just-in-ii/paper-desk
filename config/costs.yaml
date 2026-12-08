@@ -1,0 +1,15 @@
+# Trading costs, as percent of the trade value, per side (a buy and a sell each pay this).
+# Defaults from BRIEF.md section 9. Justin to sanity-check against his broker.
+# Ongoing fund charges (OCF) are NOT here: they are already inside the fund prices.
+
+per_side_pct:
+  large_etf: 0.10      # spread + slippage on big, liquid ETFs
+  small_etf: 0.25      # smaller or less liquid lines
+  crypto: 0.40
+  fx: 0.05
+
+fx_conversion_pct: 0.15  # broker fee when a line is not priced in GBP (none of the current lines)
+stamp_duty_pct: 0.0      # UK ETFs carry no stamp duty
+
+fast:
+  multiplier: 1.5        # fast-lane fills at the open, when ETF spreads are widest

@@ -1,0 +1,55 @@
+# JUSTIN ONLY. Claude may read this file but must never edit it.
+# Its SHA-256 must match the GATES_HASH repo variable or the desk refuses to run.
+# Defaults from BRIEF.md sections 9 and 17. Percentages are written as percent (10 means 10%).
+
+# Research period: research_start up to the day before holdout_start.
+research_start: 1996-05-01
+# Sealed holdout. Fixed once in Phase 1 and never moved.
+holdout_start: 2023-12-01
+
+# p_bar = p_bar_base / number of distinct strategy ideas in lab/trials.csv
+p_bar_base: 0.05
+
+gate1_sanity:
+  must_beat: B3                    # in-sample with costs
+  min_trades: 50
+  positive_without_best_year: true
+  too_good_sharpe: 1.5             # above this: flag "look for lookahead" and explain before continuing
+
+gate2_scramble:
+  runs: 1000                       # same day-order shuffle across all assets
+
+gate3_walkforward:
+  train_years: 8
+  test_months: 12
+  sharpe_must_beat: B2
+  max_drawdown_smaller_than: B1
+  must_beat_cash: true
+
+gate4_wf_scramble:
+  runs: 200                        # shuffle only the data after the first training window
+
+gate5_stress:
+  cost_multiplier: 2.0
+  extra_delay_days: 1
+  neighbour_params_not_negative: true
+
+gate6_challenge:
+  max_objections: 5
+  fail_on_severity: high
+
+gate7_holdout:
+  must_beat_cash: true
+  max_drawdown_multiple_of_worst_walkforward: 1.5
+
+controls:
+  negative_seeds: 20
+  negative_max_passes: 1           # "fewer than 2 may pass"
+  positive_must_pass_gates: [1, 2, 3, 4]
+
+fast:
+  late_fill_stress: next_close     # Gate 5 extra run: fill at the next day's close
+  train_years: 4
+  test_months: 6
+  min_trades: 200
+  gate_f_must_beat: best_slow_strategy_sharpe   # or S1 if no slow strategy passed

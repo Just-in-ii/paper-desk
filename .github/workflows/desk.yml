@@ -1,40 +1,46 @@
-# Runs the paper desk on GitHub servers every 15 minutes and saves the results.
-# Run it by hand any time: Actions tab -> paper-desk -> Run workflow.
-name: paper-desk
+# Wind Tunnel desk. Listed in README.md (BRIEF.md rule 9).
+#
+# Phase 1: MANUAL RUNS ONLY. No schedule yet. It checks the kill switch, the goalpost
+# hashes and the fast-lane stage, then runs the test suite. Nothing is traded or committed.
+# The weekday 18:30 UTC schedule arrives in Phase 6.
+#
+# Run it from your phone: Actions tab -> desk -> Run workflow.
+# Kill switch: set the repo variable DESK_ENABLED to anything but "true" and the job is skipped.
+name: desk
 
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"   # every 15 min, off the busy :00/:15 marks; GitHub may still start it late
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: paper-desk
+  group: desk
   cancel-in-progress: false
 
 jobs:
-  check:
+  desk:
+    # Kill switch, checked before anything else runs.
+    if: ${{ vars.DESK_ENABLED == 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check wallets and prices
-        env:
-          WALLETS: ${{ secrets.WALLETS }}
-          RPC_URL: ${{ secrets.RPC_URL }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          python3 desk.py --once
-          python3 report.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
 
-      - name: Save results
-        run: |
-          git config user.name "paper-desk"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && exit 0
-          git commit -q -m "desk update $(date -u +'%d %b %H:%M') UTC"
-          git pull -q --rebase && git push -q
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Guards (kill switch, goalpost hashes, fast lane on paper)
+        env:
+          DESK_ENABLED: ${{ vars.DESK_ENABLED }}
+          LIMITS_HASH: ${{ vars.LIMITS_HASH }}
+          GATES_HASH: ${{ vars.GATES_HASH }}
+        run: python -m desk.run
+
+      - name: Tests
+        run: pytest
