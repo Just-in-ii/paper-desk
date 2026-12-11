@@ -11,7 +11,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 
-# Justin's files: read-only for AI, hash-checked by the desk.
+# The owner's files: read-only for AI, hash-checked by the desk.
 PROTECTED = {
     "limits": CONFIG_DIR / "limits.yaml",
     "gates": CONFIG_DIR / "gates.yaml",

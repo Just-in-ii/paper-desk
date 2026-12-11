@@ -1,10 +1,10 @@
 # Wind Tunnel: build brief for Claude Code
 
-> Owner: Justin. Written 28 Nov 2026. Read this whole file before writing any code.
+> Written 28 Nov 2026. Read this whole file before writing any code.
 
 ---
 
-## 0. How to start (for Justin)
+## 0. How to start (for the owner)
 
 1. Make an empty **private** GitHub repo called `wind-tunnel` (Claude Code can do this and clone it for you).
 2. Put this file in the folder as `BRIEF.md`.
@@ -17,7 +17,7 @@
 
 ## 1. What this is, in one paragraph
 
-A strategy lab with a slow paper-trading desk on the end. Claude Code proposes and codes simple, rules-based strategies for liquid UK-listed ETFs. A deterministic engine (no AI) tests them with realistic costs and a set of gates designed to kill strategies that only look good by luck. Grok, called through the xAI API, acts as an independent reviewer that tries to break each survivor. Anything that passes goes to a paper desk that runs daily on GitHub Actions and posts a monthly "order ticket" as a GitHub issue. If it ever goes live, Justin places the handful of monthly trades himself in his ISA. **No AI places orders.**
+A strategy lab with a slow paper-trading desk on the end. Claude Code proposes and codes simple, rules-based strategies for liquid UK-listed ETFs. A deterministic engine (no AI) tests them with realistic costs and a set of gates designed to kill strategies that only look good by luck. Grok, called through the xAI API, acts as an independent reviewer that tries to break each survivor. Anything that passes goes to a paper desk that runs daily on GitHub Actions and posts a monthly "order ticket" as a GitHub issue. If it ever goes live, the owner places the handful of monthly trades by hand in an ISA. **No AI places orders.**
 
 Alongside it runs a **fast lane** (section 17): daily signals, trades a few times a week, **paper only**. Its one job is to find out whether trading more often beats the slow lane after costs.
 
@@ -35,9 +35,9 @@ Alongside it runs a **fast lane** (section 17): daily signals, trades a few time
 |---|---|---|
 | Memecoin paper desk (Oct 2026) | Paper first. Log every "no" with its reason. Model costs and slippage. Run on GitHub Actions, manage from phone. | Memecoins (negative-sum, insider launches, slippage eats copiers). Public repo (old transaction data stayed in git history). Unclear triggers (the desk kept running from a trigger nobody could find). |
 | "Overnight AI quant researcher" post (Nov 2026) | AI decides what to test, software does the maths. Scramble (permutation) test. Walk-forward. Walk-forward scramble. Slow path to real money with a kill switch. | Leveraged crypto futures. Unattended overnight loops burning tokens (optional later, with a budget cap). |
-| Quadrature chat (Nov 2026) | Trade slowly (monthly) in liquid instruments, where costs are small and we're not competing with quant funds. Trend and momentum on ETFs. | High- and mid-frequency stat arb. |
-| Grok Bot + Jev + Freqtrade post (28 Nov 2026) | Segregation of duties: preparer, reviewer, executor, authoriser. Hard limits in a config file no AI can edit. AI is read-only. Dry run first. | Perpetual futures (FCA retail ban on crypto derivatives). Jev. The missing link where an AI-approved trade reaches the executor: here Justin is that link. |
-| FPL AI manager (Aug 2026) | CLAUDE.md as memory. Cross-model challenger that never sees the first model's reasoning. One round only; code resolves, not debate. Benchmark against "did nothing". GitHub issues as reports. | — |
+| Conversation with a quant practitioner (Nov 2026) | Trade slowly (monthly) in liquid instruments, where costs are small and we're not competing with quant funds. Trend and momentum on ETFs. | High- and mid-frequency stat arb. |
+| Grok Bot + Jev + Freqtrade post (28 Nov 2026) | Segregation of duties: preparer, reviewer, executor, authoriser. Hard limits in a config file no AI can edit. AI is read-only. Dry run first. | Perpetual futures (FCA retail ban on crypto derivatives). Jev. The missing link where an AI-approved trade reaches the executor: here the owner is that link. |
+| An earlier AI side project (Aug 2026) | CLAUDE.md as memory. Cross-model challenger that never sees the first model's reasoning. One round only; code resolves, not debate. Benchmark against "did nothing". GitHub issues as reports. | — |
 | FX idea (memecoin write-up) | FX pairs as research data. | Live FX. UK retail FX means spread bets or CFDs, which are leveraged derivatives. Research only. |
 
 ---
@@ -46,14 +46,14 @@ Alongside it runs a **fast lane** (section 17): daily signals, trades a few time
 
 **Project.** Wind Tunnel: a strategy lab plus a slow paper desk for UK-listed ETFs. Full spec in BRIEF.md.
 
-**Working style.** Justin is a chartered accountant (CA(SA)) and finance analyst, not a coder. He directs in plain English, often from his phone, and likes audit framing. Make routine build decisions yourself and flag risks as you go. Ask him only about money, limits, gate thresholds, or anything irreversible. Explain every manual step click by click. Keep reports short enough to read on a phone.
+**Working style.** The owner is not a coder, directs in plain English, often from a phone, and likes audit framing. Make routine build decisions yourself and flag risks as you go. Ask the owner only about money, limits, gate thresholds, or anything irreversible. Explain every manual step click by click. Keep reports short enough to read on a phone.
 
 **Hard rules**
 
-1. **No real money.** The code never places orders. At the Track stage it writes an order ticket and Justin trades by hand.
+1. **No real money.** The code never places orders. At the Track stage it writes an order ticket and the owner trades by hand.
 2. **AI never makes the trading decision at runtime.** Strategies are Python code with parameters fixed before testing. Claude and Grok may propose ideas, write code and review results. Reason: an LLM's opinion can't be backtested honestly, because it was trained on what happened next.
 3. **Every number comes from the engine.** Any figure in a report or chat reply must trace to a file in `lab/results/` or `desk/state/`. Never estimate or recall a performance number.
-4. **The goalposts are Justin's.** `config/limits.yaml` and `config/gates.yaml` are read-only for AI. This is enforced by Claude Code deny rules and a hash check. If you think a threshold is wrong, say so. Don't change it.
+4. **The goalposts are the owner's.** `config/limits.yaml` and `config/gates.yaml` are read-only for AI. This is enforced by Claude Code deny rules and a hash check. If you think a threshold is wrong, say so. Don't change it.
 5. **The holdout is sealed.** Data from `holdout_start` (in `gates.yaml`) onward is read only by `lab/holdout.py`, once per strategy version, and every run is logged in `lab/holdout_log.csv`. An idea that fails the holdout is dead. Tweaking it and retrying on the same holdout is not allowed.
 6. **Log every trial.** Every strategy and parameter set evaluated gets a line in `lab/trials.csv`, including failures and abandoned ideas. The pass bar rises with the number of ideas tried (section 9).
 7. **Costs are always on.** Never report a backtest without costs.
@@ -69,16 +69,16 @@ Alongside it runs a **fast lane** (section 17): daily signals, trades a few time
 
 | Role | Who | Can | Can't |
 |---|---|---|---|
-| Preparer | Claude Code, in sessions with Justin | Propose ideas, write strategy files, run the lab | Edit limits or gates, read holdout data outside `holdout.py`, place orders |
+| Preparer | Claude Code, in sessions with the owner | Propose ideas, write strategy files, run the lab | Edit limits or gates, read holdout data outside `holdout.py`, place orders |
 | Calculator | `lab/engine.py` (no AI) | Backtests, scrambles, walk-forwards | Have opinions |
 | Reviewer | Grok via the xAI API (`lab/challenger.py`) | Read strategy code and results; raise objections as testable claims | See Claude's reasoning, change code, approve anything |
 | Desk | `desk/` on GitHub Actions | Simulate fills, keep the paper ledger, write the monthly ticket | Place real orders |
-| Authoriser | Justin | Promote between stages, change limits and gates, place real trades | — |
+| Authoriser | Owner | Promote between stages, change limits and gates, place real trades | — |
 
 ```
 data → strategy code → engine → gates 1–5 → Grok challenge → holdout (once)
-     → Justin approves → SIMULATOR (paper desk, 3+ months)
-     → Justin approves → TRACK (monthly ticket; Justin trades in his ISA)
+     → owner approves → SIMULATOR (paper desk, 3+ months)
+     → owner approves → TRACK (monthly ticket; owner trades by hand in an ISA)
 ```
 
 ## 6. Repo layout
@@ -90,8 +90,8 @@ wind-tunnel/
     universe.yaml      # instruments, asset classes, research proxies
     costs.yaml         # spreads, fees, slippage
     settings.yaml      # model names, budgets, schedule
-    gates.yaml         # JUSTIN ONLY: thresholds, holdout_start
-    limits.yaml        # JUSTIN ONLY: stage, pot, position caps, stop rules
+    gates.yaml         # OWNER ONLY: thresholds, holdout_start
+    limits.yaml        # OWNER ONLY: stage, pot, position caps, stop rules
   data/
     sources.py  validate.py  cache/ (gitignored)  quality.md
   lab/
@@ -165,7 +165,7 @@ Fast-lane strategies (F1–F4) are in section 17.
 ### Engine
 
 - Signals at month-end close. Fills at the **next trading day's open**, plus costs. Never fill on the bar that generated the signal.
-- Costs from `config/costs.yaml`. Defaults: large ETFs 0.10% per side (spread plus slippage), smaller ETFs 0.25%, crypto 0.40%, FX 0.05%, broker FX conversion fee 0.15% when the line isn't priced in GBP, ETF stamp duty 0%. Justin to sanity-check against his broker.
+- Costs from `config/costs.yaml`. Defaults: large ETFs 0.10% per side (spread plus slippage), smaller ETFs 0.25%, crypto 0.40%, FX 0.05%, broker FX conversion fee 0.15% when the line isn't priced in GBP, ETF stamp duty 0%. The owner to sanity-check against the broker.
 - Research uses fractional weights. The desk uses whole units, so small-pot rounding is realistic.
 - Metrics per run: CAGR, volatility, Sharpe (vs Bank Rate), max drawdown, longest time underwater, worst month, turnover, number of trades, % of time invested. Same metrics for B1–B3 over the same dates.
 - Deterministic: fixed seeds. Every result JSON stores git commit, data hash, params, dates and cost settings.
@@ -173,7 +173,7 @@ Fast-lane strategies (F1–F4) are in section 17.
 
 ### Gates
 
-Thresholds live in `config/gates.yaml` (Justin's file). Defaults:
+Thresholds live in `config/gates.yaml` (the owner's file). Defaults:
 
 | Gate | Test | Pass if |
 |---|---|---|
@@ -204,7 +204,7 @@ If either control misbehaves, the lab is broken. Stop and fix it before testing 
 - **Input:** strategy file, params, data ranges and the gate results JSON. **Not** Claude's notes or reasoning, so its review is independent.
 - **Prompt brief:** "You are a sceptical risk reviewer. Try to show this result is luck, a bug, or unrealistic." Checklist: lookahead, hindsight in the universe, data errors, dependence on one period (e.g. only works because of 2008 or 2022), cost realism, ISA constraints, dividends and currency.
 - **Output:** strict JSON, at most 5 objections, each `{claim, test, params, severity}`. `test` must come from a fixed menu the engine can run: `subperiod_split`, `exclude_year`, `cost_multiplier`, `execution_delay`, `param_neighbourhood`, `alt_data_source`, `drop_asset`. Objections with no runnable test are logged but don't count.
-- The engine runs each test and the thresholds decide. One round, no debate. Grok can object; only Justin approves.
+- The engine runs each test and the thresholds decide. One round, no debate. Grok can object; only the owner approves.
 - Monthly budget cap in settings (default $10). Log tokens and cost per call.
 
 ### Job 2: X scout (optional, Phase 8, forward-test only)
@@ -213,18 +213,18 @@ If either control misbehaves, the lab is broken. Stop and fix it before testing 
 - Never touches positions. After 3+ months, score its calls against what actually happened.
 - It can't be backtested (there's no honest point-in-time history of what Grok would have said), so forward logging is the only fair test. Expect noise.
 
-**Not using Grok Bots** (xAI's hosted agents). GitHub issues already reach Justin's phone, and a second always-on agent with access adds risk. If wanted later, give it read-only access.
+**Not using Grok Bots** (xAI's hosted agents). GitHub issues already reach the owner's phone, and a second always-on agent with access adds risk. If wanted later, give it read-only access.
 
-**Claude usage.** Build and research sessions run in Claude Code on Justin's Pro plan. The scheduled desk makes **no** LLM calls, so it costs nothing to run.
+**Claude usage.** Build and research sessions run in Claude Code on the owner's Claude plan. The scheduled desk makes **no** LLM calls, so it costs nothing to run.
 
 ## 11. Stages and the desk
 
-| Stage | What runs | Exit criteria (Justin decides) |
+| Stage | What runs | Exit criteria (the owner decides) |
 |---|---|---|
 | Wind tunnel | Lab only | Strategy passed gates 1–7 |
 | Simulator | Paper desk, daily | At least 3 months; paper results match a backtest replay of the same days within 0.5% a month, with no unexplained differences. (This proves the plumbing, not the edge: 3 monthly decisions prove nothing statistically.) |
-| Track | Same desk plus monthly ticket; Justin trades by hand in his ISA | Ongoing, subject to stop rules in `limits.yaml` |
-| Automation (optional, much later) | Broker API (section 11.3) | Only after 6+ clean months on Track, and only if Justin asks |
+| Track | Same desk plus monthly ticket; the owner trades by hand in an ISA | Ongoing, subject to stop rules in `limits.yaml` |
+| Automation (optional, much later) | Broker API (section 11.3) | Only after 6+ clean months on Track, and only if the owner asks |
 
 ### 11.1 Paper desk (`desk/`)
 
@@ -232,19 +232,19 @@ If either control misbehaves, the lab is broken. Stop and fix it before testing 
 - Pull prices → validate → compute signals for promoted strategies only → simulate next-open fills with costs → update `ledger.csv` and `positions.json` → commit state.
 - Idempotent: running the same day twice changes nothing.
 - On the first trading day of each month, open a GitHub issue "Order ticket: {Month YYYY}" with exact trades (ticker, buy/sell, units, approximate £) and the monthly report (section 12).
-- On Track, Justin replies to the issue with his fills (e.g. `VWRP buy 12 @ 112.40`) or edits `desk/state/fills.csv` from his phone. The desk reconciles on its next run and flags differences.
+- On Track, the owner replies to the issue with the fills (e.g. `VWRP buy 12 @ 112.40`) or edits `desk/state/fills.csv` from a phone. The desk reconciles on its next run and flags differences.
 
-### 11.2 `config/limits.yaml` (Justin's file) defaults
+### 11.2 `config/limits.yaml` (the owner's file) defaults
 
 ```yaml
 stage: simulator             # simulator | track
-pot_gbp: null                # Justin sets before Track
+pot_gbp: null                # the owner sets before Track
 max_position_pct: 40
 max_monthly_turnover_pct: 100
-instrument_whitelist: []     # filled from universe.yaml in Phase 1, then Justin approves
+instrument_whitelist: []     # filled from universe.yaml in Phase 1, then the owner approves
 stop_rules:
   drawdown_review_multiple: 1.5   # pause + flag if drawdown exceeds 1.5x worst walk-forward drawdown
-  max_loss_gbp: null              # Justin sets before Track
+  max_loss_gbp: null              # the owner sets before Track
 fast_lane:
   enabled: true
   stage: paper                    # the only value the code accepts in this version
@@ -253,7 +253,7 @@ fast_lane:
 
 ### 11.3 Automation notes (do not build unless asked)
 
-Trading 212's public API works on Invest and Stocks ISA accounts and has a paper (demo) environment. API orders are placed by quantity. The API isn't idempotent, so every order needs a client-side duplicate guard. Restrict the key by IP if possible. Limits are checked in code before every order. Justin approves each ticket by commenting `approve` on the issue. Verify all of this against the live docs at build time.
+Trading 212's public API works on Invest and Stocks ISA accounts and has a paper (demo) environment. API orders are placed by quantity. The API isn't idempotent, so every order needs a client-side duplicate guard. Restrict the key by IP if possible. Limits are checked in code before every order. The owner approves each ticket by commenting `approve` on the issue. Verify all of this against the live docs at build time.
 
 ## 12. Monthly report (GitHub issue, phone-readable)
 
@@ -270,7 +270,7 @@ Trading 212's public API works on Invest and Stocks ISA accounts and has a paper
 - Repo layout, CLAUDE.md, README.md listing every scheduled job, `.env.example`, `.gitignore`.
 - Config files with defaults; fix `holdout_start`.
 - Claude Code deny rules on `config/limits.yaml`, `config/gates.yaml` and `lab/holdout_log.csv` (check current Claude Code docs for the exact settings syntax).
-- Hash check: the desk refuses to run if the limits/gates file hashes don't match the `LIMITS_HASH` and `GATES_HASH` repo variables that Justin sets in GitHub. Show him the hashes and the exact clicks.
+- Hash check: the desk refuses to run if the limits/gates file hashes don't match the `LIMITS_HASH` and `GATES_HASH` repo variables that the owner sets in GitHub. Show the owner the hashes and the exact clicks.
 - Data loader, validation, cache, Bank Rate series.
 - Baselines B1–B3 over the full history.
 - **Done when:** tests pass, and a short report shows B1–B3 CAGR, Sharpe and max drawdown.
@@ -279,13 +279,13 @@ Trading 212's public API works on Invest and Stocks ISA accounts and has a paper
 - **Done when:** a known-answer test on a hand-checkable toy series passes; the no-lookahead test passes (scramble every price after date t, and all signals up to t stay identical); the cost test passes.
 
 **Phase 3: Gates 2–5, trials log, controls**
-- **Done when:** negative and positive controls behave as in section 9, and Gate 2 on S1 runs in under about 10 minutes on Justin's Mac.
+- **Done when:** negative and positive controls behave as in section 9, and Gate 2 on S1 runs in under about 10 minutes on an ordinary laptop.
 
 **Phase 4: Grok challenger and holdout vault**
-- **Done when:** a mocked Grok response runs end to end; then one real call works with Justin's key; the holdout refuses a second run on the same strategy version.
+- **Done when:** a mocked Grok response runs end to end; then one real call works with the owner's key; the holdout refuses a second run on the same strategy version.
 
 **Phase 5: Research sprint**
-- Run S1–S5, R1 and R2 through the gates. Write `reports/lab-YYYY-MM.md`: what passed, what died and why, and an honest read. Then stop and wait for Justin.
+- Run S1–S5, R1 and R2 through the gates. Write `reports/lab-YYYY-MM.md`: what passed, what died and why, and an honest read. Then stop and wait for the owner.
 
 **Phase 6: Paper desk**
 - Workflow, ledger, idempotency, monthly ticket issue, `DESK_ENABLED` kill switch.
@@ -296,7 +296,7 @@ Trading 212's public API works on Invest and Stocks ISA accounts and has a paper
 - **Done when:** a dry run on last month's data posts correct PAPER orders; the code refuses any `fast_lane.stage` other than `paper`; a short report compares fast vs slow after costs.
 
 **Phase 8 (optional):** Grok X scout.
-**Phase 9 (optional, only on Justin's instruction):** Track stage support, then automation.
+**Phase 9 (optional, only on the owner's instruction):** Track stage support, then automation.
 
 ## 14. Tests that must exist
 
@@ -311,7 +311,7 @@ Trading 212's public API works on Invest and Stocks ISA accounts and has a paper
 - LSE pence normalisation
 - Fast lane: any `fast_lane.stage` other than `paper` → refuse to run; fast fills use the fast cost multiplier; alerts are labelled PAPER
 
-## 15. Decisions for Justin (defaults apply until he says otherwise)
+## 15. Decisions for the owner (defaults apply until the owner says otherwise)
 
 | Decision | Default |
 |---|---|
@@ -327,7 +327,7 @@ Trading 212's public API works on Invest and Stocks ISA accounts and has a paper
 ## 16. Running costs
 
 - Data, GitHub and the desk: £0.
-- Claude Code: Justin's Pro plan, for build and research sessions.
+- Claude Code: the owner's Claude plan, for build and research sessions.
 - xAI API: pay-as-you-go, capped at $10 a month in settings.
 - Track only: spreads and any FX fees. Holding it in an ISA keeps gains tax-free.
 
@@ -352,10 +352,10 @@ F1–F3 use the slow lane's ETF universe (section 7). F4 uses spot crypto prices
 
 ### 17.2 Engine and gate changes
 
-These sit under a `fast:` block in `costs.yaml` and `gates.yaml` (Justin's files).
+These sit under a `fast:` block in `costs.yaml` and `gates.yaml` (the owner's files).
 
 - **Fills** at the next trading day's open with costs × 1.5, because ETF spreads are widest just after the 08:00 open.
-- **Lateness stress:** Gate 5 also re-runs with fills at the next day's close, to model Justin placing orders late in the day.
+- **Lateness stress:** Gate 5 also re-runs with fills at the next day's close, to model the owner placing orders late in the day.
 - **Walk-forward:** choose params on the trailing 4 years, trade the next 6 months, roll forward.
 - **Minimum trades:** at least 200 in the research period.
 - **Cost drag:** every run reports the share of the pot lost to costs per year.
@@ -364,10 +364,10 @@ These sit under a `fast:` block in `costs.yaml` and `gates.yaml` (Justin's files
 ### 17.3 Desk
 
 - Same 18:30 UTC daily run, with a separate ledger in `desk/state/fast/` and the pretend pot from `limits.yaml`.
-- When there are orders, post one comment on a pinned GitHub issue called "Fast lane (PAPER)" listing tomorrow's orders, so Justin's phone gets a notification. No orders means no comment.
-- Fills are simulated the next day using the rules in 17.2. Justin doesn't need to do anything.
+- When there are orders, post one comment on a pinned GitHub issue called "Fast lane (PAPER)" listing tomorrow's orders, so the owner's phone gets a notification. No orders means no comment.
+- Fills are simulated the next day using the rules in 17.2. The owner doesn't need to do anything.
 - The monthly report shows fast vs slow side by side (section 12).
 
 ### 17.4 Going live with it (not in this version)
 
-Only worth discussing after 6+ months of paper trading where the fast lane beats the slow lane after costs. Even then, placing orders by hand most mornings is the weak point, so it would need the broker automation in 11.3 with Justin's approval step. Inside an ISA, frequent trading creates no tax admin. Outside one, every sale is a capital gains disposal and the share-matching rules apply.
+Only worth discussing after 6+ months of paper trading where the fast lane beats the slow lane after costs. Even then, placing orders by hand most mornings is the weak point, so it would need the broker automation in 11.3 with the owner's approval step. Inside an ISA, frequent trading creates no tax admin. Outside one, every sale is a capital gains disposal and the share-matching rules apply.

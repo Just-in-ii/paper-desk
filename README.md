@@ -23,9 +23,9 @@ Run it from your phone: **Actions** tab → **desk** → **Run workflow**.
 
 | Variable | Set by | Purpose |
 |---|---|---|
-| `DESK_ENABLED` | Justin | Kill switch. Every job does nothing unless this is exactly `true`. |
-| `LIMITS_HASH` | Justin | SHA-256 of `config/limits.yaml` as Justin approved it. On a mismatch the desk refuses to run. |
-| `GATES_HASH` | Justin | Same for `config/gates.yaml`. |
+| `DESK_ENABLED` | Owner | Kill switch. Every job does nothing unless this is exactly `true`. |
+| `LIMITS_HASH` | Owner | SHA-256 of `config/limits.yaml` as the owner approved it. On a mismatch the desk refuses to run. |
+| `GATES_HASH` | Owner | Same for `config/gates.yaml`. |
 
 Secrets (Phase 4 onward): `XAI_API_KEY` for the Grok challenger. Never commit keys; locally they go in `.env` (see `.env.example`).
 
@@ -33,22 +33,21 @@ Secrets (Phase 4 onward): `XAI_API_KEY` for the Grok challenger. Never commit ke
 
 | File | Who | Protection |
 |---|---|---|
-| `config/limits.yaml`, `config/gates.yaml` | Justin only | Claude Code deny rules (`.claude/settings.json`) and the hash check above |
+| `config/limits.yaml`, `config/gates.yaml` | Owner only | Claude Code deny rules (`.claude/settings.json`) and the hash check above |
 | `lab/holdout_log.csv` | Only `lab/holdout.py` (Phase 4) | Claude Code deny rule |
-| `config/universe.yaml`, `costs.yaml`, `settings.yaml` | Claude, with Justin's review | Git history |
+| `config/universe.yaml`, `costs.yaml`, `settings.yaml` | Claude, with the owner's review | Git history |
 
-## This repo is public
+## Treat this repo as public
 
-Justin's choice (8 Dec 2026). Anyone can read the code, the results, the issues and the Actions
-logs, so nothing private goes in any of them: no keys, no real pot size or trades, no personal
-details. Paper (pretend-money) results are fine. `tests/test_privacy.py` checks every tracked
-file for keys and email addresses, and GitHub secret scanning with push protection is on.
-Before the Track stage, real-money data gets a private home (see CLAUDE.md).
+Whether or not it is public right now, nothing private goes in the code, results, issues or
+Actions logs: no keys, no real pot size or trades, nothing about the owner. Paper
+(pretend-money) results are fine. `tests/test_privacy.py` checks every tracked file for keys
+and email addresses. Before the Track stage, real-money data gets a private home (see CLAUDE.md).
 
-## Running it on a Mac
+## Running it locally
 
 ```bash
-cd wind-tunnel   # or paper-desk
+cd wind-tunnel
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -63,15 +62,10 @@ Needs Python 3.11 or newer.
 ## Layout
 
 ```
-config/    universe, costs, settings, gates (Justin), limits (Justin)
+config/    universe, costs, settings, gates (owner), limits (owner)
 data/      sources.py (Yahoo, Stooq, BoE), validate.py, panel.py, quality.md, cache/ (gitignored)
 lab/       engine.py, baselines.py, provenance.py, strategies/, results/, trials.csv, holdout_log.csv
 desk/      run.py, guard.py, state/
 reports/   phone-sized markdown reports
 tests/     pytest suite (offline)
 ```
-
-## History
-
-Until Nov 2026 this repo was a Solana memecoin copy-trading paper desk. That code and its
-paper results remain in git history up to commit `b191fc9`; nothing from it is used here.

@@ -2,8 +2,8 @@
 
 1. Kill switch: the repo variable DESK_ENABLED must be exactly "true".
 2. Goalposts: the SHA-256 of config/limits.yaml and config/gates.yaml must match the
-   LIMITS_HASH and GATES_HASH repo variables that Justin sets. A mismatch means someone
-   changed a goalpost without Justin re-approving it, so the desk refuses to run.
+   LIMITS_HASH and GATES_HASH repo variables that the owner sets. A mismatch means someone
+   changed a goalpost without the owner re-approving it, so the desk refuses to run.
 3. Fast lane: limits.yaml must say fast_lane.stage: paper.
 
 `python -m desk.guard --show-hashes` prints the current hashes (they are not secret).
@@ -48,9 +48,9 @@ def check_hashes(env: Mapping[str, str], hashes: Mapping[str, str] | None = None
             problems.append(f"{var} is not set. {PROTECTED[name].relative_to(ROOT)} now hashes to {actual}")
         elif expected != actual:
             problems.append(
-                f"{PROTECTED[name].relative_to(ROOT)} has changed since Justin approved it. "
+                f"{PROTECTED[name].relative_to(ROOT)} has changed since the owner approved it. "
                 f"Expected {var}={expected}, file now hashes to {actual}. "
-                f"If Justin made this change, he sets {var} to the new value."
+                f"If the owner made this change, set {var} to the new value."
             )
     if problems:
         raise GuardError("Goalpost check failed:\n  " + "\n  ".join(problems))

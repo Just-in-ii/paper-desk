@@ -1,5 +1,5 @@
 # Trading costs, as percent of the trade value, per side (a buy and a sell each pay this).
-# Defaults from BRIEF.md section 9. Justin to sanity-check against his broker.
+# Defaults from BRIEF.md section 9. Owner to sanity-check against the broker.
 # Ongoing fund charges (OCF) are NOT here: they are already inside the fund prices.
 
 per_side_pct:

@@ -1,4 +1,4 @@
-"""The repo is public (Justin's decision, 8 Dec 2026). Nothing private may sit in a tracked file.
+"""Treat the repo as public (CLAUDE.md rules 10 and 13). Nothing private may sit in a tracked file.
 
 Scans every file git tracks for API keys, tokens, private keys and personal email addresses.
 GitHub's push protection is a second line of defence; this one runs before every commit.

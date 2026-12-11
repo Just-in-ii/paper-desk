@@ -18,7 +18,7 @@ def main() -> int:
         return 0
     except GuardError as exc:
         print(exc)
-        return 1  # a failed run makes GitHub email Justin
+        return 1  # a failed run makes GitHub email the owner
     print("Guards passed. The paper desk itself arrives in Phase 6, so there is nothing else to do yet.")
     return 0
 

@@ -120,8 +120,8 @@ def test_claude_code_cannot_edit_the_goalposts():
 # ---------------------------------------------------------------- config consistency
 
 
-def test_every_tradeable_line_is_on_justins_whitelist():
-    # Subset, not equality: a line Justin approved but the universe no longer uses is harmless.
+def test_every_tradeable_line_is_on_the_owners_whitelist():
+    # Subset, not equality: a line the owner approved but the universe no longer uses is harmless.
     tickers = {a["tradeable"]["ticker"] for a in config.load("universe")["asset_classes"].values()}
     assert tickers <= set(guard.load_limits()["instrument_whitelist"])
 
